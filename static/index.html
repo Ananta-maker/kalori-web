@@ -61,6 +61,8 @@ footer{background:#1d2b26;padding:.8rem;border-radius:14px}
 .kamera:focus-within{outline:3px solid var(--hot)}
 #riwayat{margin-top:1.5rem;border-top:3px dashed var(--ink);text-align:center}
 #riwayat ul{list-style:none;padding:0}
+#video{display:block;width:100%;border-radius:16px;margin-bottom:.75rem;background:#000}
+button.kamera{width:100%}
 </style>
 </head>
 <body>
@@ -75,7 +77,9 @@ footer{background:#1d2b26;padding:.8rem;border-radius:14px}
       <img id="preview" alt="Foto makanan yang dipilih" hidden>
       <input type="file" id="file" accept="image/jpeg,image/png">
     </label>
-    <label class="lain kamera">Ambil foto pakai kamera<input type="file" id="kamera" accept="image/*" capture="environment"></label>
+    <video id="video" autoplay playsinline muted hidden></video>
+    <button type="button" class="lain kamera" id="kamera">Aktifkan kamera</button>
+    <button type="button" class="lain kamera" id="tutup" hidden>Tutup kamera</button>
     <label class="field" for="gram">Berat (gram), boleh dikosongkan</label>
     <input type="number" id="gram" min="1" max="2000" placeholder="Pakai porsi standar">
     <button id="btn" disabled>Hitung kalori</button>
@@ -87,7 +91,7 @@ footer{background:#1d2b26;padding:.8rem;border-radius:14px}
       <button class="lain" id="hapus">Hapus riwayat</button>
     </section>
   </div>
-  <footer>Kalori adalah perkiraan dari jenis makanan dan berat, bukan hasil pengukuran. Model mengenal 13 jenis makanan, JPG atau PNG maksimal 5 MB.</footer>
+  <footer>Kalori adalah perkiraan dari jenis makanan dan berat, bukan hasil pengukuran. Model mengenal beberapa jenis makanan, JPG atau PNG maksimal 5 MB.</footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -101,8 +105,38 @@ function pilih(f) {
   $("btn").disabled = false;
   $("out").textContent = "";
 }
-$("file").onchange = () => pilih($("file").files[0]);
-$("kamera").onchange = () => pilih($("kamera").files[0]);
+$("file").onchange = () => { matikan(); pilih($("file").files[0]); };
+let aliran;
+function matikan() {
+  if (aliran) aliran.getTracks().forEach(t => t.stop());
+  aliran = null;
+  $("video").hidden = $("tutup").hidden = true;
+  $("kamera").textContent = "Aktifkan kamera";
+}
+$("tutup").onclick = matikan;
+
+$("kamera").onclick = async () => {
+  if (!aliran) {                       // klik pertama: minta izin dan nyalakan kamera
+    $("kamera").disabled = true;
+    try {
+      aliran = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: "environment"}}});
+      $("video").srcObject = aliran;
+      $("video").hidden = $("tutup").hidden = false;
+      $("kamera").textContent = "Jepret foto";
+    } catch {
+      $("out").textContent = "Kamera tidak bisa dibuka. Izinkan akses kamera di browser, atau pilih foto dari piring di atas.";
+    }
+    $("kamera").disabled = false;
+    return;
+  }
+  const v = $("video");                // klik kedua: ambil gambar dari video
+  if (!v.videoWidth) return;
+  const c = document.createElement("canvas");
+  c.width = v.videoWidth;
+  c.height = v.videoHeight;
+  c.getContext("2d").drawImage(v, 0, 0);
+  c.toBlob(b => { pilih(b); matikan(); }, "image/jpeg", 0.9);
+};
 
 // Kecilkan foto di browser supaya foto kamera HP tidak melebihi 5 MB
 async function kecilkan(f) {
