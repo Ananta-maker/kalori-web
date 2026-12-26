@@ -2,7 +2,7 @@
 
 Aplikasi web untuk mengenali jenis makanan dari foto, lalu memperkirakan kalorinya.
 
-- **Website:** ISI_LINK_VERCEL
+- **Website:** (https://kalorikamu.vercel.app/)
 - **Repository:** ISI_LINK_GITHUB
 
 ## Fitur
