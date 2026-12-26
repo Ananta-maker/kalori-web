@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Kalori Makanan</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f5c4a;--card:#fffdf8;--ink:#1d2b26;--hot:#d9381e;--sun:#ffc83d;--soft:#e9f0e6}
+@media(prefers-color-scheme:dark){:root{--bg:#08352b;--card:#17241f;--ink:#f1f4ea;--soft:#24372f}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg) radial-gradient(#ffffff14 2px,transparent 2px) 0 0/24px 24px;color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
+main{max-width:30rem;margin:auto;padding:1.5rem 1rem 2rem}
+header{text-align:center;color:#fffdf8;margin-bottom:6.5rem}
+h1{font:800 2.5rem/1.1 "Baloo 2",system-ui,sans-serif;margin:0 0 .4rem}
+header p{margin:0}
+.card{background:var(--card);border-radius:28px;padding:0 1.25rem 1.5rem;box-shadow:0 14px 0 #0003}
+.plate{width:13rem;height:13rem;margin:0 auto 1rem;transform:translateY(-5rem);margin-bottom:-4rem;border-radius:50%;background:var(--card);border:8px solid var(--sun);box-shadow:inset 0 0 0 10px var(--soft),0 8px 20px #0004;display:grid;place-items:center;text-align:center;overflow:hidden;cursor:pointer;position:relative}
+.plate:hover,.plate.over{border-color:var(--hot)}
+.plate:focus-within{outline:4px solid var(--hot);outline-offset:4px}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plate b{font:800 1.3rem/1.2 "Baloo 2",system-ui,sans-serif;display:block}
+.plate input{position:absolute;opacity:0;width:1px;height:1px}
+label.field{display:block;font-weight:700;margin-bottom:.3rem}
+#gram{width:100%;padding:.8rem 1rem;border:2px solid transparent;border-radius:14px;background:var(--soft);color:var(--ink);font:inherit}
+#gram:focus{border-color:var(--hot);outline:0}
+#btn{width:100%;margin-top:1rem;padding:.8rem;border:0;border-radius:14px;background:var(--hot);color:#fff;font:800 1.2rem "Baloo 2",system-ui,sans-serif;cursor:pointer;box-shadow:0 5px 0 #8f2110}
+#btn:active{transform:translateY(3px);box-shadow:0 2px 0 #8f2110}
+#btn:disabled{opacity:.45;cursor:default}
+#out{text-align:center}
+.angka{margin-top:1.5rem;background:var(--sun);color:#1d2b26;border-radius:20px;padding:1rem}
+.angka h2{margin:0;font:800 1.5rem "Baloo 2",system-ui,sans-serif}
+.angka strong{display:block;font:800 3.8rem/1.1 "Baloo 2",system-ui,sans-serif}
+meter{width:100%;height:.8rem}
+.lain{display:block;width:100%;margin-top:.5rem;padding:.6rem;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font:inherit;cursor:pointer}
+footer{color:#fffdf8;text-align:center;font-size:.85rem;margin-top:2rem}
+
+body{overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-60%;z-index:-2;background:repeating-conic-gradient(#0f5c4a 0 10deg,#146b56 10deg 20deg);animation:putar 40s linear infinite}
+@keyframes putar{to{transform:rotate(1turn)}}
+h1{font-size:3rem;color:#ffc83d;text-shadow:3px 3px 0 #1d2b26,6px 6px 0 #d9381e;transform:rotate(-3deg);animation:goyang 2s ease-in-out infinite}
+@keyframes goyang{50%{transform:rotate(3deg) scale(1.04)}}
+header p{display:inline-block;background:#1d2b26;padding:.3rem 1rem;border-radius:99px;font-weight:700}
+.card{border:5px solid #1d2b26;box-shadow:12px 12px 0 #1d2b26}
+.plate{border:12px dashed #ffc83d;transition:transform .2s}
+.plate:hover,.plate.over{transform:translateY(-5rem) scale(1.08) rotate(4deg);border-color:#d9381e}
+#btn{background:#d9381e;border:4px solid #1d2b26;box-shadow:0 7px 0 #1d2b26;font-size:1.5rem}
+.angka{background:#ffc83d;border:5px solid #1d2b26;box-shadow:8px 8px 0 #d9381e;animation:muncul .5s cubic-bezier(.2,1.8,.4,1)}
+.angka strong{font-size:5rem;color:#d9381e}
+@keyframes muncul{from{transform:scale(.3) rotate(-10deg)}}
+.lain{border:3px solid #1d2b26;font-weight:700}
+footer{background:#1d2b26;padding:.8rem;border-radius:14px}
+.terbang{position:fixed;bottom:-4rem;z-index:-1;font-size:2.5rem;animation:naik linear infinite}
+@keyframes naik{to{transform:translateY(-115vh) rotate(360deg)}}
+.konfeti{position:fixed;top:-1rem;width:10px;height:16px;pointer-events:none;animation:jatuh 2.2s ease-in forwards}
+@keyframes jatuh{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.terbang,.konfeti{display:none}}
+.kamera{display:block;text-align:center;margin-bottom:1rem;cursor:pointer}
+.kamera input{position:absolute;opacity:0;width:1px;height:1px}
+.kamera:focus-within{outline:3px solid var(--hot)}
+#riwayat{margin-top:1.5rem;border-top:3px dashed var(--ink);text-align:center}
+#riwayat ul{list-style:none;padding:0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Intip kalorimu!</h1>
+    <p>Foto makananmu, lihat perkiraan kalorinya.</p>
+  </header>
+  <div class="card">
+    <label class="plate" id="plate">
+      <span><b>Taruh foto<br>di piring ini</b>Klik atau seret ke sini</span>
+      <img id="preview" alt="Foto makanan yang dipilih" hidden>
+      <input type="file" id="file" accept="image/jpeg,image/png">
+    </label>
+    <label class="lain kamera">Ambil foto pakai kamera<input type="file" id="kamera" accept="image/*" capture="environment"></label>
+    <label class="field" for="gram">Berat (gram), boleh dikosongkan</label>
+    <input type="number" id="gram" min="1" max="2000" placeholder="Pakai porsi standar">
+    <button id="btn" disabled>Hitung kalori</button>
+    <section id="out" aria-live="polite"></section>
+    <section id="riwayat" hidden>
+      <h2>Riwayat cek</h2>
+      <ul id="daftar"></ul>
+      <p><b id="total"></b></p>
+      <button class="lain" id="hapus">Hapus riwayat</button>
+    </section>
+  </div>
+  <footer>Kalori adalah perkiraan dari jenis makanan dan berat, bukan hasil pengukuran. Model mengenal 13 jenis makanan, JPG atau PNG maksimal 5 MB.</footer>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let foto, hasil;
+
+function pilih(f) {
+  if (!f) return;
+  foto = f;
+  $("preview").src = URL.createObjectURL(f);
+  $("preview").hidden = false;
+  $("btn").disabled = false;
+  $("out").textContent = "";
+}
+$("file").onchange = () => pilih($("file").files[0]);
+$("kamera").onchange = () => pilih($("kamera").files[0]);
+
+// Kecilkan foto di browser supaya foto kamera HP tidak melebihi 5 MB
+async function kecilkan(f) {
+  const img = await createImageBitmap(f);
+  const skala = Math.min(1, 1024 / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width = img.width * skala;
+  c.height = img.height * skala;
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return new Promise(ok => c.toBlob(ok, "image/jpeg", 0.9));
+}
+
+let riwayat = [];
+try { riwayat = JSON.parse(localStorage.getItem("riwayat")) || []; } catch {}
+
+function gambarRiwayat() {
+  $("riwayat").hidden = !riwayat.length;
+  $("daftar").replaceChildren(...riwayat.map(r => {
+    const li = document.createElement("li");
+    li.textContent = `${r.nama}, ${r.kkal} kkal (${r.gram} g)`;
+    return li;
+  }));
+  $("total").textContent = `Total: ${riwayat.reduce((t, r) => t + r.kkal, 0)} kkal`;
+  try { localStorage.setItem("riwayat", JSON.stringify(riwayat)); } catch {}
+}
+$("hapus").onclick = () => { riwayat = []; gambarRiwayat(); };
+gambarRiwayat();
+$("plate").ondragover = e => { e.preventDefault(); $("plate").classList.add("over"); };
+$("plate").ondragleave = () => $("plate").classList.remove("over");
+$("plate").ondrop = e => { e.preventDefault(); $("plate").classList.remove("over"); pilih(e.dataTransfer.files[0]); };
+
+const kkal = r => r.kkal === null ? "?" : r.kkal;
+
+function tampil(i) {
+  const a = hasil[i];
+  $("out").innerHTML = `<div class="angka"><h2>${a.nama}</h2><strong>${kkal(a)}</strong>kkal${a.gram ? ` untuk ${a.gram} gram` : ""}
+      <meter min="0" max="1" value="${a.yakin}"></meter>Keyakinan model ${(a.yakin * 100).toFixed(0)}%</div>
+    <p>Bukan ini? Pilih yang benar:</p>` +
+    (a.kkal === null ? "" : `<button class="lain" data-simpan="${i}">Simpan ke riwayat</button>`) +
+    hasil.map((r, j) => j === i ? "" : `<button class="lain" data-i="${j}">${r.nama}, ${kkal(r)} kkal</button>`).join("");
+}
+$("out").onclick = e => {
+  const d = e.target.dataset;
+  if (d.i) tampil(+d.i);
+  if (d.simpan) {
+    riwayat.push(hasil[+d.simpan]);
+    gambarRiwayat();
+    e.target.textContent = "Tersimpan";
+    e.target.disabled = true;
+  }
+};
+
+$("btn").onclick = async () => {
+  $("btn").disabled = true;
+  $("out").textContent = "Sedang menghitung…";
+  const body = new FormData();
+  if ($("gram").value) body.append("gram", $("gram").value);
+  try {
+    body.append("file", await kecilkan(foto), "foto.jpg");
+    const res = await fetch("/predict", {method: "POST", body});
+    if (!res.ok) throw new Error();
+    hasil = (await res.json()).hasil;
+    tampil(0);
+    pesta();
+  } catch {
+    $("out").textContent = "Gagal menghitung. Cek ukuran foto dan berat (1–2000 gram), lalu coba lagi.";
+  }
+  $("btn").disabled = false;
+};
+
+["🍔","🍕","🍟","🍗","🍜","🍛","🍢","🥗","🍲","🐟"].forEach((e, i) => {
+  const el = document.createElement("span");
+  el.className = "terbang"; el.textContent = e; el.setAttribute("aria-hidden", "true");
+  el.style.left = i * 10 + "%";
+  el.style.animationDuration = 8 + Math.random() * 8 + "s";
+  el.style.animationDelay = -Math.random() * 12 + "s";
+  document.body.append(el);
+});
+
+function pesta() {
+  for (let i = 0; i < 80; i++) {
+    const k = document.createElement("i");
+    k.className = "konfeti";
+    k.style.left = Math.random() * 100 + "vw";
+    k.style.background = ["#ffc83d", "#d9381e", "#d9381e", "#fff"][i % 4];
+    k.style.animationDelay = Math.random() * .6 + "s";
+    k.onanimationend = () => k.remove();
+    document.body.append(k);
+  }
+  const angka = document.querySelector(".angka strong"), akhir = Number(angka.textContent);
+  if (!akhir) return;
+  let n = 0;
+  const t = setInterval(() => {
+    n = Math.min(akhir, n + Math.ceil(akhir / 30));
+    angka.textContent = n;
+    if (n === akhir) clearInterval(t);
+  }, 30);
+}
+</script>
+</body>
+</html>

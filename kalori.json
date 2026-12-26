@@ -1,0 +1,15 @@
+{
+  "ayam goreng":  {"kkal": 260, "porsi": 100},
+  "burger":       {"kkal": 250, "porsi": 150},
+  "french fries": {"kkal": 312, "porsi": 100},
+  "gado gado":    {"kkal": 137, "porsi": 250},
+  "ikan goreng":  {"kkal": 200, "porsi": 100},
+  "mie goreng":   {"kkal": 190, "porsi": 200},
+  "nasi goreng":  {"kkal": 170, "porsi": 250},
+  "nasi padang":  {"kkal": 180, "porsi": 350},
+  "pizza":        {"kkal": 266, "porsi": 100},
+  "rawon":        {"kkal": 70,  "porsi": 300},
+  "rendang":      {"kkal": 195, "porsi": 75},
+  "sate":         {"kkal": 220, "porsi": 100},
+  "soto":         {"kkal": 60,  "porsi": 300}
+}
